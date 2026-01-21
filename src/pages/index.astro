@@ -1,11 +1,37 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import CountingGrid from '../components/CountingGrid.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<header>
+		<h1>This is a test of a moving numbers component that makes the numbers move on scroll</h1>
+	</header>
+	<main></main>
+	<CountingGrid />
+	<footer>
+		<h2>This is a footer to show the end of the page</h2>
+	</footer>
 </Layout>
+
+
+
+
+<style>
+	header{
+		font-size: small;
+		text-align: center;
+		padding-top: 5%;
+	}
+
+	main{
+		min-height: 90em;
+	}
+
+	footer{
+		min-height: 10em;
+		padding-top: 60%;
+		font-size: x-large;
+		text-align: center;
+	}
+</style>

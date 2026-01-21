@@ -1,0 +1,128 @@
+---
+
+---
+
+<article>
+	<div class="counters">
+        <div>
+		    <div class="counter">
+			    <h2><span data-count="156">0</span></h2>
+                <h3>Fotos</h3>
+		    </div>
+
+		    <div class="counter">
+                <h2><span data-count="300">0</span></h2>
+                <h3>Clientes</h3>
+            </div>
+
+		    <div class="counter">
+                <h2><span data-count="500">0</span></h2>
+                <h3>Proyectos</h3>
+            </div>
+
+		    <div class="counter">
+                <h2><span data-count="600">0</span></h2>
+                <h3>Seguidores</h3>
+            </div>
+        </div>
+	</div>
+</article>
+
+<script>
+    const counters = document.querySelectorAll(".counters span");
+    const container = document.querySelector(".counters");
+
+    let activated = false;
+
+    window.addEventListener("scroll", () => {
+        if(pageYOffset > container.offsetTop - container.offsetHeight - 200 && activated === false){
+            counters.forEach(counter => {
+                counter.innerText = 0;
+                let count = 0;
+
+                function updateCount(){
+                    const target = parseInt(counter.dataset.count);
+                    if(count < target){
+                        count ++;
+                        counter.innerText = count;
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                }
+                updateCount();
+                activated = true;
+            });
+        } else if (pageYOffset < container.offsetTop - container.offsetHeight - 500 || pageYOffset === 0 && 
+        activated === true){
+            counters.forEach(counter => {
+                counter.innerText = 0;
+            });
+            activated = false;
+        }
+    });
+</script>
+
+<style>
+    @media screen and (max-width: 900px) and (min-width: 501px){
+        .counters > div{
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .counter:nth-child(2)::before{
+            display: none;
+        }
+    }
+
+    @media screen  and (max-width:500px){
+        .counters > div{
+            grid-template-columns: 1fr;
+            row-gap: 5em;
+        }
+
+        .counter:not(:last-child)::before{
+            width: 90%;
+            height: 2px;
+            top: initial;
+            right: initial;
+            bottom: -3em;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
+    .counters{
+        padding: 3em 2em;
+        background-color: rgb(14, 142, 247);
+        color: white;
+        text-align: center;
+    }
+
+    .counters > div{
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4em 2em;
+    }
+
+    .counter{
+        position: relative;
+    }
+
+    .counter h1{
+        font-size: 3em;
+        margin-bottom: 0.5em;
+    }
+
+    .counter:not(:last-child)::before{
+        content: '|';
+        background: rgb(14, 142, 247);
+        position: absolute;
+        width: 2px;
+        height: 3em;
+        top:50%;
+        transform: translateY(-50%);
+        right: -1em;
+    }
+</style>
